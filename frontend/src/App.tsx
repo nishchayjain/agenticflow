@@ -321,7 +321,7 @@ export default function App() {
       {/* Header */}
       <header className="header">
         <div className="logo-section">
-          <h1>AgenticFlow</h1>
+          <h1>Agentic<span>Flow</span></h1>
           <p>Visual Orchestration for Multi-Agent AI Pipelines</p>
         </div>
 
@@ -338,9 +338,25 @@ export default function App() {
         
         {/* Left Sidebar: Node Library */}
         <aside className="sidebar">
+          <div className="welcome-banner">
+            <div className="welcome-title">Quick Start Guide</div>
+            <p>
+              This canvas lets you build visual multi-agent workflows. Link nodes to pass execution context down the DAG path:
+            </p>
+            <div className="step-indicator">
+              <div>📥 <strong>Input</strong>: Starting query statement.</div>
+              <div>🔍 <strong>RAG Search</strong>: Fetches semantic reference context.</div>
+              <div>🤖 <strong>AI Agent</strong>: Formulates reasoning response.</div>
+              <div>🐍 <strong>Python Exec</strong>: Runs formatting code scripts.</div>
+            </div>
+            <p style={{ marginTop: '0.5rem', opacity: 0.8, fontSize: '0.7rem' }}>
+              <em>Click "Run Workflow" to execute topologically!</em>
+            </p>
+          </div>
+
           <div>
             <h2>Node Library</h2>
-            <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
+            <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginBottom: '1rem', marginTop: '0.2rem' }}>
               Click to add nodes to the canvas workflow
             </p>
             <div className="node-selector-list">
