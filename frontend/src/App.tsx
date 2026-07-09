@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo } from 'react';
+import { useState, useCallback, useMemo, useEffect } from 'react';
 import ReactFlow, { 
   Handle, 
   Position, 
@@ -17,13 +17,15 @@ import {
   Terminal, 
   Code, 
   Cpu, 
-  BookOpen 
+  BookOpen,
+  Sun,
+  Moon
 } from 'lucide-react';
 
 const BACKEND_URL = import.meta.env.VITE_API_URL || 'http://localhost:4001';
 
 // Custom Input Node Component
-function InputNode({ id, data, isConnectable }: any) {
+function InputNode({ id, data }: any) {
   const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     data.updateNodeData(id, 'query', e.target.value);
   };
@@ -47,20 +49,20 @@ function InputNode({ id, data, isConnectable }: any) {
       <Handle 
         type="source" 
         position={Position.Bottom} 
-        isConnectable={isConnectable} 
+        isConnectable={true} 
       />
     </div>
   );
 }
 
 // Custom RAG Search Node Component
-function RagNode({ id, data, isConnectable }: any) {
+function RagNode({ id, data }: any) {
   return (
     <div className="custom-node">
       <Handle 
         type="target" 
         position={Position.Top} 
-        isConnectable={isConnectable} 
+        isConnectable={true} 
       />
       <div className="custom-node-header rag">
         <BookOpen size={14} />
@@ -80,20 +82,20 @@ function RagNode({ id, data, isConnectable }: any) {
       <Handle 
         type="source" 
         position={Position.Bottom} 
-        isConnectable={isConnectable} 
+        isConnectable={true} 
       />
     </div>
   );
 }
 
 // Custom Agent Node Component
-function AgentNode({ id, data, isConnectable }: any) {
+function AgentNode({ id, data }: any) {
   return (
     <div className="custom-node">
       <Handle 
         type="target" 
         position={Position.Top} 
-        isConnectable={isConnectable} 
+        isConnectable={true} 
       />
       <div className="custom-node-header agent">
         <Cpu size={14} />
@@ -122,20 +124,20 @@ function AgentNode({ id, data, isConnectable }: any) {
       <Handle 
         type="source" 
         position={Position.Bottom} 
-        isConnectable={isConnectable} 
+        isConnectable={true} 
       />
     </div>
   );
 }
 
 // Custom Python Exec Node Component
-function PythonNode({ id, data, isConnectable }: any) {
+function PythonNode({ id, data }: any) {
   return (
     <div className="custom-node">
       <Handle 
         type="target" 
         position={Position.Top} 
-        isConnectable={isConnectable} 
+        isConnectable={true} 
       />
       <div className="custom-node-header python">
         <Code size={14} />
@@ -153,7 +155,7 @@ function PythonNode({ id, data, isConnectable }: any) {
       <Handle 
         type="source" 
         position={Position.Bottom} 
-        isConnectable={isConnectable} 
+        isConnectable={true} 
       />
     </div>
   );
@@ -165,6 +167,15 @@ export default function App() {
   const [running, setRunning] = useState(false);
   const [traceLogs, setTraceLogs] = useState<any[]>([]);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+
+  useEffect(() => {
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [theme]);
 
   const updateNodeData = useCallback((nodeId: string, key: string, value: any) => {
     setNodes((nds) =>
@@ -249,7 +260,7 @@ export default function App() {
   );
 
   const addNewNode = (type: string) => {
-    const id = (nodes.length + 1).toString();
+    const id = `node_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`;
     const yPos = nodes.length > 0 ? Math.max(...nodes.map(n => n.position.y)) + 150 : 50;
     
     let defaultData: any = { updateNodeData };
@@ -325,7 +336,15 @@ export default function App() {
           <p>Visual Orchestration for Multi-Agent AI Pipelines</p>
         </div>
 
-        <div style={{ display: 'flex', gap: '0.8rem' }}>
+        <div style={{ display: 'flex', gap: '0.8rem', alignItems: 'center' }}>
+          <button 
+            className="theme-toggle-btn" 
+            onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+            title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+          >
+            {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+          </button>
+          
           <button className="btn-primary" onClick={executeWorkflow} disabled={running || nodes.length === 0}>
             <Play size={15} />
             <span>{running ? 'Executing...' : 'Run Workflow'}</span>
