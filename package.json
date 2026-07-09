@@ -1,0 +1,15 @@
+{
+  "name": "agenticflow",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install --prefix orchestrator-service && npm install --prefix frontend",
+    "dev:orchestrator": "npm run dev --prefix orchestrator-service",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev:agent": "cd agent-service && ./venv/bin/uvicorn main:app --reload --port 8000",
+    "dev": "concurrently \"npm run dev:orchestrator\" \"npm run dev:frontend\" \"npm run dev:agent\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
