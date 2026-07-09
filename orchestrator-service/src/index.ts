@@ -61,7 +61,7 @@ app.post('/api/execute', async (req, res) => {
     const startTime = Date.now();
 
     try {
-      if (node.type === 'input') {
+      if (node.type === 'workflowInput') {
         // Capture user input
         context.query = context.query || node.data?.query || '';
         step.output = { query: context.query };

@@ -242,13 +242,24 @@ body {
 }
 
 .custom-node {
-  width: 260px;
+  width: 280px;
   background: var(--node-bg);
   border: 1px solid var(--node-border);
   border-radius: 10px;
   color: var(--text-primary);
   font-family: var(--font-sans);
   transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Override default React Flow wrappers to prevent clipping custom shapes */
+.react-flow__node-input,
+.react-flow__node-default,
+.react-flow__node-output {
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  width: auto !important;
+  box-shadow: none !important;
 }
 
 .custom-node-header {

@@ -196,7 +196,7 @@ export default function App() {
 
   // Memoize nodeTypes configuration object
   const nodeTypes = useMemo(() => ({
-    input: InputNode,
+    workflowInput: InputNode,
     rag: RagNode,
     agent: AgentNode,
     python: PythonNode
@@ -207,7 +207,7 @@ export default function App() {
     const initialNodes = [
       {
         id: '1',
-        type: 'input',
+        type: 'workflowInput',
         position: { x: 100, y: 50 },
         data: { 
           query: 'Explain how SpectraLog manages memory under high ingestion load.',
@@ -264,7 +264,7 @@ export default function App() {
     const yPos = nodes.length > 0 ? Math.max(...nodes.map(n => n.position.y)) + 150 : 50;
     
     let defaultData: any = { updateNodeData };
-    if (type === 'input') defaultData.query = '';
+    if (type === 'workflowInput') defaultData.query = '';
     if (type === 'rag') defaultData.kb = 'spectra_docs';
     if (type === 'agent') {
       defaultData.role = 'assistant';
@@ -379,7 +379,7 @@ export default function App() {
               Click to add nodes to the canvas workflow
             </p>
             <div className="node-selector-list">
-              <button className="node-drag-item input" onClick={() => addNewNode('input')}>
+              <button className="node-drag-item input" onClick={() => addNewNode('workflowInput')}>
                 <HelpCircle size={15} />
                 <span>Workflow Input</span>
               </button>
@@ -490,7 +490,7 @@ export default function App() {
                     </div>
                   )}
 
-                  {step.nodeType === 'input' && step.output && (
+                  {step.nodeType === 'workflowInput' && step.output && (
                     <div className="trace-data">
                       <strong>Query:</strong> {step.output.query}
                     </div>
