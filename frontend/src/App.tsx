@@ -168,6 +168,25 @@ export default function App() {
   const [traceLogs, setTraceLogs] = useState<any[]>([]);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const [backendWaking, setBackendWaking] = useState(false);
+
+  useEffect(() => {
+    const wakeBackend = async () => {
+      const timer = setTimeout(() => {
+        setBackendWaking(true);
+      }, 1000);
+
+      try {
+        await fetch(BACKEND_URL);
+      } catch (e) {
+        // ignore
+      } finally {
+        clearTimeout(timer);
+        setBackendWaking(false);
+      }
+    };
+    wakeBackend();
+  }, []);
 
   useEffect(() => {
     if (theme === 'dark') {
@@ -329,6 +348,24 @@ export default function App() {
 
   return (
     <div className="app-container">
+      {backendWaking && (
+        <div style={{
+          background: 'rgba(59, 130, 246, 0.1)',
+          borderBottom: '1px solid rgba(59, 130, 246, 0.3)',
+          padding: '0.6rem 1rem',
+          textAlign: 'center',
+          fontSize: '0.85rem',
+          color: theme === 'light' ? '#1d4ed8' : '#93c5fd',
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          gap: '0.5rem',
+          zIndex: 1000
+        }}>
+          <span style={{ display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', background: '#3b82f6', animation: 'pulse 1.5s infinite' }}></span>
+          <strong>Server Wakeup:</strong> Waking up the free-tier backend pipeline orchestrator. First action may take up to 60 seconds.
+        </div>
+      )}
       {/* Header */}
       <header className="header">
         <div className="logo-section">
